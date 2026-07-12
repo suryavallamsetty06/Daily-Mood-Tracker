@@ -1,0 +1,92 @@
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+/* Navbar */
+nav {
+  background: #4f46e5;
+  padding: 15px 30px;
+  display: flex;
+  gap: 25px;
+}
+nav a {
+  color: white;
+  font-weight: bold;
+}
+/* Headings */
+h1 {
+  margin: 20px 0;
+  color: #4f46e5;
+}
+/* Forms */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+textarea {
+  height: 120px;
+}
+/* Buttons */
+button {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+button:hover {
+  background: #3730a3;
+}
+/* Mood Card */
+.mood-card {
+  background: white;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.mood-card h3 {
+  margin-bottom: 10px;
+}
+.mood-card p {
+  margin-bottom: 8px;
+}
+/* Dashboard Cards */
+.stats {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+.stat-card {
+  background: white;
+  flex: 1;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.1);
+}
+/* History */
+.history-card {
+  background: white;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.1);
+}
+.history-buttons {
+  margin-top: 15px;
+}
+.history-buttons button {
+  margin-right: 10px;
+}
