@@ -5,10 +5,19 @@ function MoodHistory() {
   const [moods, setMoods] = useState([]);
   const [search, setSearch] = useState("");
 
+  const moodEmojis = {
+    Happy: "😊",
+    Sad: "😢",
+    Angry: "😡",
+    Excited: "🤩",
+    Calm: "😌",
+  };
+
   const getMoods = () => {
     axios
       .get("http://localhost:5000/moods")
-      .then((res) => setMoods(res.data));
+      .then((res) => setMoods(res.data))
+      .catch((err) => console.log(err));
   };
 
   useEffect(() => {
@@ -16,35 +25,70 @@ function MoodHistory() {
   }, []);
 
   const deleteMood = async (id) => {
-    await axios.delete(`http://localhost:5000/moods/${id}`);
-    getMoods();
+    if (window.confirm("Delete this mood entry?")) {
+      await axios.delete(
+        `http://localhost:5000/moods/${id}`
+      );
+      getMoods();
+    }
   };
 
   const filtered = moods.filter((m) =>
-    new Date(m.date).toLocaleDateString().includes(search)
+    new Date(m.date)
+      .toLocaleDateString()
+      .includes(search)
   );
 
   return (
-    <div>
-      <h1>Mood History</h1>
+    <div className="container">
+      <div className="history-header">
+        <h1>📖 Mood History</h1>
 
-      <input
-        placeholder="Search by date"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
+        <input
+          className="search-box"
+          placeholder="Search by date (dd/mm/yyyy)"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
 
-      {filtered.map((mood) => (
-        <div key={mood._id}>
-          <h3>{mood.userName}</h3>
-          <p>{mood.mood}</p>
-          <p>{mood.note}</p>
-
-          <button onClick={() => deleteMood(mood._id)}>
-            Delete
-          </button>
+      {filtered.length === 0 ? (
+        <div className="empty-history">
+          <h2>No mood entries found 😔</h2>
         </div>
-      ))}
+      ) : (
+        filtered.map((mood) => (
+          <div
+            className="history-card"
+            key={mood._id}
+          >
+            <div className="history-top">
+              <h2>
+                {moodEmojis[mood.mood]} {mood.mood}
+              </h2>
+
+              <span>
+                {new Date(
+                  mood.date
+                ).toLocaleDateString()}
+              </span>
+            </div>
+
+            <p className="history-note">
+              {mood.note}
+            </p>
+
+            <button
+              className="delete-btn"
+              onClick={() =>
+                deleteMood(mood._id)
+              }
+            >
+              🗑 Delete
+            </button>
+          </div>
+        ))
+      )}
     </div>
   );
 }
